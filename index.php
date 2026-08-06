@@ -57,4 +57,24 @@
     {
         echo 'O resultado da operação é: '. $n;
     }
+
+    // -- [Conexões com Banco de Dados] --
+    define('HOST', '127.0.0.1');
+    define('PORT', '5432');
+    define('DBNAME', 'test');
+    define('USER', 'user');
+    define('PASSWORD', 'test1234');
+
+    try {
+        $dsn = "pgsql:host=" . HOST . ";port=" . PORT . ";dbname=" . DBNAME;
+
+        $conn = new PDO($dsn, USER, PASSWORD);
+
+        echo "Conexão realizada com sucesso!";
+    } catch (PDOException $e) {
+        echo "A conexão falhou e retornou a seguinte mensagem de erro: " . $e->getMessage();
+    }
+
+    $conn = null;
 ?>
+
